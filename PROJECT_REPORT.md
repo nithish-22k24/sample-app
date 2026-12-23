@@ -5,7 +5,7 @@
 ## Status Summary
 - **Project:** BreakdownBuddy (Android Roadside Assistance Application)
 - **Repository:** `https://github.com/nithish-22k24/sample-app.git` (`master`)
-- **Active Phase:** Phase 14 — Emergency Contacts
+- **Active Phase:** Phase 15 — Profile Management
 
 ## Phase Completion Log
 | Phase | Title | Commit | Push | Tests |
@@ -23,4 +23,5 @@
 | 11 | Booking System | `f26ed4a` | SUCCESS | PASSED |
 | 12 | Mechanic Tracking | `45cb385` | SUCCESS | PASSED |
 | 13 | DIY Repair Guide | `f69fba8` | SUCCESS | PASSED |
-| 14 | Emergency Contacts | pending | pending | PASSED |
+| 14 | Emergency Contacts | `4e5ca95` | SUCCESS | PASSED |
+| 15 | Profile Management | pending | pending | PASSED |
