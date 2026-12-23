@@ -5,7 +5,7 @@
 ## Status Summary
 - **Project:** BreakdownBuddy (Android Roadside Assistance Application)
 - **Repository:** `https://github.com/nithish-22k24/sample-app.git` (`master`)
-- **Active Phase:** Phase 16 — Booking History
+- **Active Phase:** Phase 17 — Backend Development
 
 ## Phase Completion Log
 | Phase | Title | Commit | Push | Tests |
@@ -25,4 +25,5 @@
 | 13 | DIY Repair Guide | `f69fba8` | SUCCESS | PASSED |
 | 14 | Emergency Contacts | `4e5ca95` | SUCCESS | PASSED |
 | 15 | Profile Management | `4fc1c61` | SUCCESS | PASSED |
-| 16 | Booking History | pending | pending | PASSED |
+| 16 | Booking History | `dceeaee` | SUCCESS | PASSED |
+| 17 | Backend Development | pending | pending | PASSED |
