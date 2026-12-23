@@ -54,8 +54,8 @@ export default function HomeDashboardScreen() {
 
         <SosHeroCard
           vehicleLabel={vehicleLabel}
-          onPressSos={() => router.push('/(tabs)/mechanics')}
-          onPressProblems={() => router.push('/(tabs)/mechanics')}
+          onPressSos={() => router.push('/problems')}
+          onPressProblems={() => router.push('/problems')}
         />
 
         {activeBooking ? (
