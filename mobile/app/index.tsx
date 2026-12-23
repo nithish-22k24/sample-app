@@ -1,30 +1,27 @@
-import React, { useEffect, useState } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, { useEffect } from 'react';
+import { useRouter } from 'expo-router';
 import { SplashScreenView } from '@/components/SplashScreenView';
-import { STORAGE_KEYS } from '@/constants/config';
+import { useAuth } from '@/context/AuthContext';
 
 export default function IndexScreen() {
-  const [status, setStatus] = useState('Checking your saved session...');
+  const router = useRouter();
+  const { user, isHydrated } = useAuth();
 
   useEffect(() => {
-    let active = true;
-    async function bootstrap() {
-      try {
-        const token = await AsyncStorage.getItem(STORAGE_KEYS.authToken);
-        if (active) {
-          setStatus(token ? 'Session ready. Launching dashboard...' : 'Ready to sign in...');
-        }
-      } catch {
-        if (active) {
-          setStatus('Offline mode ready.');
-        }
+    if (!isHydrated) return;
+    const timer = setTimeout(() => {
+      if (user) {
+        router.replace('/(tabs)');
+      } else {
+        router.replace('/(auth)/login');
       }
-    }
-    bootstrap();
-    return () => {
-      active = false;
-    };
-  }, []);
+    }, 650);
+    return () => clearTimeout(timer);
+  }, [isHydrated, router, user]);
 
-  return <SplashScreenView statusLabel={status} />;
+  return (
+    <SplashScreenView
+      statusLabel={isHydrated ? (user ? 'Launching BreakdownBuddy...' : 'Opening sign in...') : 'Hydrating session...'}
+    />
+  );
 }

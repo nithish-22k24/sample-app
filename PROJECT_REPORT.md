@@ -5,7 +5,7 @@
 ## Status Summary
 - **Project:** BreakdownBuddy (Android Roadside Assistance Application)
 - **Repository:** `https://github.com/nithish-22k24/sample-app.git` (`master`)
-- **Active Phase:** Phase 05 — Authentication UI
+- **Active Phase:** Phase 06 — Navigation Setup
 
 ## Phase Completion Log
 | Phase | Title | Commit | Push | Tests |
@@ -14,4 +14,5 @@
 | 02 | Install Dependencies | `0952ab3` | SUCCESS | PASSED |
 | 03 | UI Design System | `d78b0b9` | SUCCESS | PASSED |
 | 04 | Splash Screen | `b411719` | SUCCESS | PASSED |
-| 05 | Authentication UI | pending | pending | PASSED |
+| 05 | Authentication UI | `52e1545` | SUCCESS | PASSED |
+| 06 | Navigation Setup | pending | pending | PASSED |
