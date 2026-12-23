@@ -51,7 +51,7 @@ export default function HomeDashboardScreen() {
         {activeBooking ? (
           <ActiveBookingBanner
             booking={activeBooking}
-            onPress={() => router.push('/(tabs)/mechanics')}
+            onPress={() => router.push(`/tracking/${activeBooking.id}` as any)}
           />
         ) : null}
 
