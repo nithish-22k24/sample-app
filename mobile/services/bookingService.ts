@@ -1,4 +1,4 @@
-import { APP_CONFIG } from '@/constants/config';
+import { apiRequest } from '@/services/apiClient';
 import { calculatePriceBreakdown } from '@/utils/pricing';
 import { buildSosShareMessage } from '@/utils/shareMessage';
 import type {
@@ -79,16 +79,11 @@ export function createLocalBooking(params: {
 
 export async function syncBookingToApi(booking: BookingRecord, token: string | null): Promise<BookingRecord> {
   if (!token || token === 'demo-offline-token') return booking;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), APP_CONFIG.requestTimeoutMs);
   try {
-    const res = await fetch(`${APP_CONFIG.apiBaseUrl}/bookings`, {
+    const data = await apiRequest<Partial<BookingRecord>>('/bookings', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`
-      },
-      body: JSON.stringify({
+      token,
+      body: {
         problemId: booking.problemId,
         problemTitle: booking.problemTitle,
         severity: booking.severity,
@@ -101,15 +96,10 @@ export async function syncBookingToApi(booking: BookingRecord, token: string | n
         paymentMethod: booking.paymentMethod,
         notifyEmergencyContact: booking.notifyEmergencyContact,
         notes: booking.notes
-      }),
-      signal: controller.signal
+      }
     });
-    if (!res.ok) return booking;
-    const json = (await res.json()) as { data?: Partial<BookingRecord> };
-    return json.data ? { ...booking, ...json.data } : booking;
+    return data ? { ...booking, ...data } : booking;
   } catch {
     return booking;
-  } finally {
-    clearTimeout(timeout);
   }
 }

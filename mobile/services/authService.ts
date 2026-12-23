@@ -1,4 +1,4 @@
-import { APP_CONFIG } from '@/constants/config';
+import { apiRequest } from '@/services/apiClient';
 import type { UserProfile, VehicleProfile } from '@/types';
 
 export interface AuthResponse {
@@ -27,33 +27,13 @@ export function createDemoUser(email: string, name = 'Nithish Kumar', phone = '+
   };
 }
 
-async function postAuth(path: string, body: Record<string, unknown>): Promise<AuthResponse> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), APP_CONFIG.requestTimeoutMs);
-  try {
-    const res = await fetch(`${APP_CONFIG.apiBaseUrl}${path}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-      signal: controller.signal
-    });
-    const json = (await res.json()) as {
-      success?: boolean;
-      message?: string;
-      data?: { token: string; user: UserProfile };
-    };
-    if (!res.ok || !json.data?.token) {
-      throw new Error(json.message || 'Authentication failed.');
-    }
-    return { token: json.data.token, user: json.data.user };
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
 export async function loginRequest(email: string, password: string): Promise<AuthResponse> {
   try {
-    return await postAuth('/auth/login', { email, password });
+    const data = await apiRequest<{ token: string; user: UserProfile }>('/auth/login', {
+      method: 'POST',
+      body: { email, password }
+    });
+    return { token: data.token, user: data.user };
   } catch (err) {
     if (err instanceof Error && !err.message.toLowerCase().includes('invalid')) {
       return { token: 'demo-offline-token', user: createDemoUser(email), offlineDemo: true };
@@ -69,7 +49,11 @@ export async function registerRequest(
   password: string
 ): Promise<AuthResponse> {
   try {
-    return await postAuth('/auth/register', { name, email, phone, password });
+    const data = await apiRequest<{ token: string; user: UserProfile }>('/auth/register', {
+      method: 'POST',
+      body: { name, email, phone, password }
+    });
+    return { token: data.token, user: data.user };
   } catch (err) {
     if (err instanceof Error && !err.message.toLowerCase().includes('exists')) {
       return { token: 'demo-offline-token', user: createDemoUser(email, name, phone), offlineDemo: true };

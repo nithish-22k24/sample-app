@@ -1,5 +1,5 @@
-import { APP_CONFIG } from '@/constants/config';
 import { SEED_MECHANICS } from '@/data/seedData';
+import { apiRequest } from '@/services/apiClient';
 import { estimateEtaMinutes, haversineDistanceKm } from '@/utils/geo';
 import type { GeoLocation, MechanicProvider, ServiceType } from '@/types';
 
@@ -24,8 +24,6 @@ export async function fetchNearbyMechanics(
   userLocation: GeoLocation,
   serviceType?: ServiceType | 'all'
 ): Promise<{ mechanics: MechanicProvider[]; fromApi: boolean }> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), APP_CONFIG.requestTimeoutMs);
   try {
     const params = new URLSearchParams({
       lat: String(userLocation.latitude),
@@ -34,13 +32,9 @@ export async function fetchNearbyMechanics(
     if (serviceType && serviceType !== 'all') {
       params.set('serviceType', serviceType);
     }
-    const res = await fetch(`${APP_CONFIG.apiBaseUrl}/mechanics?${params.toString()}`, {
-      signal: controller.signal
-    });
-    if (!res.ok) throw new Error('API unavailable');
-    const json = (await res.json()) as { data?: MechanicProvider[] };
-    if (Array.isArray(json.data) && json.data.length > 0) {
-      return { mechanics: enrichMechanics(json.data, userLocation), fromApi: true };
+    const data = await apiRequest<MechanicProvider[]>(`/mechanics?${params.toString()}`);
+    if (Array.isArray(data) && data.length > 0) {
+      return { mechanics: enrichMechanics(data, userLocation), fromApi: true };
     }
     throw new Error('Empty API result');
   } catch {
@@ -49,7 +43,5 @@ export async function fetchNearbyMechanics(
         ? SEED_MECHANICS.filter((m) => m.serviceType === serviceType)
         : SEED_MECHANICS;
     return { mechanics: enrichMechanics(filtered, userLocation), fromApi: false };
-  } finally {
-    clearTimeout(timeout);
   }
 }
