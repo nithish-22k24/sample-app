@@ -5,7 +5,7 @@
 ## Status Summary
 - **Project:** BreakdownBuddy (Android Roadside Assistance Application)
 - **Repository:** `https://github.com/nithish-22k24/sample-app.git` (`master`)
-- **Active Phase:** Phase 10 — Nearby Mechanics
+- **Active Phase:** Phase 11 — Booking System
 
 ## Phase Completion Log
 | Phase | Title | Commit | Push | Tests |
@@ -19,4 +19,5 @@
 | 07 | Home Dashboard | `606088c` | SUCCESS | PASSED |
 | 08 | Vehicle Problem Selection | `c4ae361` | SUCCESS | PASSED |
 | 09 | GPS Location Services | `b7de879` | SUCCESS | PASSED |
-| 10 | Nearby Mechanics | pending | pending | PASSED |
+| 10 | Nearby Mechanics | `f9ce0fd` | SUCCESS | PASSED |
+| 11 | Booking System | pending | pending | PASSED |

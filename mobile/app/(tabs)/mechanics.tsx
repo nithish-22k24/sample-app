@@ -109,7 +109,7 @@ export default function MechanicsScreen() {
             <MechanicCard
               key={mechanic.id}
               mechanic={mechanic}
-              onBook={() => router.push('/problems')}
+              onBook={() => router.push(`/booking/${mechanic.id}` as any)}
             />
           ))}
         </View>
