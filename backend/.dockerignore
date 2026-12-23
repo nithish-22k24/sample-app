@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+.env
+.env.*
+!.env.example
+coverage
+tests
+*.md
+.git
+.gitignore
+Dockerfile
+render.yaml
+railway.json
