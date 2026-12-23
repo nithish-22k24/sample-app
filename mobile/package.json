@@ -1,0 +1,16 @@
+{
+  "name": "breakdownbuddy-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "node --experimental-strip-types --test __tests__/*.test.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
