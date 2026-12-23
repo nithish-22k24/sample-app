@@ -1,5 +1,5 @@
 const { z } = require('zod');
-const store = require('../repositories/memoryStore');
+const store = require('../repositories/store');
 const { AppError, asyncHandler } = require('../utils/errors');
 
 const contactSchema = z.object({

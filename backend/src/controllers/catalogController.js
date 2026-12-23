@@ -1,4 +1,4 @@
-const store = require('../repositories/memoryStore');
+const store = require('../repositories/store');
 const {
   calculateBookingPricing,
   estimateEtaMinutes,

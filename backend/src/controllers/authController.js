@@ -1,6 +1,6 @@
 const bcrypt = require('bcryptjs');
 const { z } = require('zod');
-const store = require('../repositories/memoryStore');
+const store = require('../repositories/store');
 const { signAuthToken } = require('../services/tokenService');
 const { AppError, asyncHandler } = require('../utils/errors');
 

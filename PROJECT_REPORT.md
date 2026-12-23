@@ -5,7 +5,7 @@
 ## Status Summary
 - **Project:** BreakdownBuddy (Android Roadside Assistance Application)
 - **Repository:** `https://github.com/nithish-22k24/sample-app.git` (`master`)
-- **Active Phase:** Phase 17 — Backend Development
+- **Active Phase:** Phase 18 — MongoDB Integration
 
 ## Phase Completion Log
 | Phase | Title | Commit | Push | Tests |
@@ -26,4 +26,5 @@
 | 14 | Emergency Contacts | `4e5ca95` | SUCCESS | PASSED |
 | 15 | Profile Management | `4fc1c61` | SUCCESS | PASSED |
 | 16 | Booking History | `dceeaee` | SUCCESS | PASSED |
-| 17 | Backend Development | pending | pending | PASSED |
+| 17 | Backend Development | `63b88f2` | SUCCESS | PASSED |
+| 18 | MongoDB Integration | pending | pending | PASSED |
