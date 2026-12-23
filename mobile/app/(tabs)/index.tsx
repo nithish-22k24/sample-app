@@ -2,15 +2,15 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 import { ActiveBookingBanner } from '@/components/home/ActiveBookingBanner';
 import { QuickActionGrid } from '@/components/home/QuickActionGrid';
 import { SosHeroCard } from '@/components/home/SosHeroCard';
+import { LocationPickerCard } from '@/components/location/LocationPickerCard';
 import { AppCard } from '@/components/ui/AppCard';
 import { StatusBadge } from '@/components/ui/StatusBadge';
-import { APP_CONFIG } from '@/constants/config';
 import { useAppData } from '@/context/AppDataContext';
 import { useAuth } from '@/context/AuthContext';
+import { useLocationContext } from '@/context/LocationContext';
 import { useTheme } from '@/context/ThemeContext';
 import { spacing, typography } from '@/constants/theme';
 import type { VehicleProblem } from '@/types';
@@ -20,6 +20,7 @@ export default function HomeDashboardScreen() {
   const { colors } = useTheme();
   const { user, isOfflineDemo } = useAuth();
   const { problems, activeBooking, setSelectedProblem, contacts } = useAppData();
+  const { location } = useLocationContext();
 
   const vehicleLabel = user ? `${user.vehicle.make} ${user.vehicle.model} • ${user.vehicle.plateNumber}` : 'Add vehicle';
 
@@ -39,18 +40,7 @@ export default function HomeDashboardScreen() {
           {isOfflineDemo ? <StatusBadge label="Offline Demo" tone="warning" /> : <StatusBadge label="Live Ready" tone="success" />}
         </View>
 
-        <Pressable onPress={() => router.push('/(tabs)/mechanics')}>
-          <AppCard style={styles.locationRow}>
-            <Ionicons name="location" size={22} color={colors.primary} />
-            <View style={styles.locationCopy}>
-              <Text style={[typography.micro, { color: colors.textMuted }]}>CURRENT PICKUP LOCATION</Text>
-              <Text style={[typography.bodyStrong, { color: colors.text }]} numberOfLines={1}>
-                {APP_CONFIG.defaultCoordinates.address}
-              </Text>
-            </View>
-            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
-          </AppCard>
-        </Pressable>
+        <LocationPickerCard location={location} onPress={() => router.push('/location-picker')} />
 
         <SosHeroCard
           vehicleLabel={vehicleLabel}
@@ -98,8 +88,6 @@ const styles = StyleSheet.create({
   content: { padding: spacing.lg, gap: spacing.lg, paddingBottom: spacing.xxl },
   greetingRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   greetingText: { gap: 2 },
-  locationRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  locationCopy: { flex: 1, gap: 2 },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   statsCard: { flexDirection: 'row', justifyContent: 'space-around' },
   statItem: { alignItems: 'center', gap: 2 }
